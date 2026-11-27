@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const emptyForm = { firstName: "", lastName: "", phone: "", email: "", message: "" };
+const emptyForm = { firstname: "", lastname: "", phone: "", email: "", message: "" };
 
 function Contact() {
   const navigate = useNavigate();
@@ -12,11 +12,28 @@ function Contact() {
     setFormData((previousData) => ({ ...previousData, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // Saves the message through the backend API (POST /api/contacts), then
+  // clears the form and redirects to the Home page.
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    console.log("Contact form submitted:", formData);
-    setFormData(emptyForm);
-    navigate("/");
+    setErrorMessage("");
+    try {
+      const response = await fetch("/api/contacts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || "Could not send your message");
+      }
+      setFormData(emptyForm);
+      navigate("/");
+    } catch (error) {
+      setErrorMessage(error.message);
+    }
   };
 
   return (
@@ -33,12 +50,12 @@ function Contact() {
 
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-row">
-            <label htmlFor="firstName">First Name</label>
-            <input id="firstName" name="firstName" type="text" value={formData.firstName} onChange={handleChange} required />
+            <label htmlFor="firstname">First Name</label>
+            <input id="firstname" name="firstname" type="text" value={formData.firstname} onChange={handleChange} required />
           </div>
           <div className="form-row">
-            <label htmlFor="lastName">Last Name</label>
-            <input id="lastName" name="lastName" type="text" value={formData.lastName} onChange={handleChange} required />
+            <label htmlFor="lastname">Last Name</label>
+            <input id="lastname" name="lastname" type="text" value={formData.lastname} onChange={handleChange} required />
           </div>
           <div className="form-row">
             <label htmlFor="phone">Contact Number</label>
@@ -53,6 +70,7 @@ function Contact() {
             <textarea id="message" name="message" rows="5" value={formData.message} onChange={handleChange} required />
           </div>
 
+          {errorMessage && <p className="form-error" role="alert">{errorMessage}</p>}
           <button type="submit" className="btn btn-primary">Send Message</button>
         </form>
       </div>

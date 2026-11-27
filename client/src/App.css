@@ -84,3 +84,7 @@
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .headshot { width: 180px; }
 }
+.form-error {
+  color: #b00020;
+  margin: 0.5rem 0;
+}
