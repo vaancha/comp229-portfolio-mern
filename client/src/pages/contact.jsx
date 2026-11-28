@@ -1,5 +1,6 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiFetch } from "../api";
 
 const emptyForm = { firstname: "", lastname: "", phone: "", email: "", message: "" };
 
@@ -20,15 +21,7 @@ function Contact() {
     event.preventDefault();
     setErrorMessage("");
     try {
-      const response = await fetch("/api/contacts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || "Could not send your message");
-      }
+      await apiFetch("/api/contacts", { method: "POST", body: formData });
       setFormData(emptyForm);
       navigate("/");
     } catch (error) {

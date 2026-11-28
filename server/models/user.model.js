@@ -1,4 +1,4 @@
-// server/models/user.model.js
+﻿// server/models/user.model.js
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 
@@ -14,6 +14,8 @@ const UserSchema = new mongoose.Schema({
   },
   // Stores the bcrypt hash, never the plain-text password.
   password: { type: String, required: [true, "Password is required"], minlength: 6 },
+  // "admin" can create/update/delete everything; "user" can only view.
+  role: { type: String, enum: ["user", "admin"], default: "user" },
   created: { type: Date, default: Date.now },
   updated: { type: Date, default: Date.now },
 });

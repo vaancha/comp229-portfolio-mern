@@ -3,14 +3,15 @@
   "version": "1.0.0",
   "type": "module",
   "main": "server.js",
-  "author": "Your Name",
+  "author": "Vaancha Pandey",
   "license": "MIT",
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix client\" \"nodemon server.js\"",
     "client": "npm run dev --prefix client",
     "server": "nodemon server.js",
     "build": "npm run build --prefix client",
-    "start": "node server.js"
+    "start": "node server.js",
+    "seed:admin": "node server/scripts/seed-admin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

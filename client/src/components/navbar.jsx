@@ -1,10 +1,12 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import Logo from "./logo";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
+  const { user, isSignedIn, isAdmin, signout } = useAuth();
 
   const navLinks = [
     { path: "/", label: "Home" },
@@ -33,6 +35,20 @@ function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          {isAdmin && (
+            <NavLink to="/messages" className={({ isActive }) => (isActive ? "active" : "")} onClick={closeMenu}>Messages</NavLink>
+          )}
+          {isSignedIn ? (
+            <>
+              <span className="nav-user">{user.name}{isAdmin && <span className="admin-badge">Admin</span>}</span>
+              <button className="btn btn-small btn-secondary" onClick={() => { closeMenu(); signout(); }}>Sign Out</button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/signin" className={({ isActive }) => (isActive ? "active" : "")} onClick={closeMenu}>Sign In</NavLink>
+              <NavLink to="/signup" className={({ isActive }) => (isActive ? "active" : "")} onClick={closeMenu}>Sign Up</NavLink>
+            </>
+          )}
         </nav>
       </div>
     </header>

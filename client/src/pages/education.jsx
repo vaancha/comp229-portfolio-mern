@@ -1,27 +1,24 @@
-const educationHistory = [
-  {
-    id: "edu-1",
-    years: "Sept. 2025 - Present",
-    credential: "Diploma, Software Engineering Technology - Artificial Intelligence",
-    school: "Centennial College, Toronto, ON — GPA: 4.39/4.5",
-    details: "Key courses: Linux/Unix OS, Database Concepts (SQL), AI Foundations, AI Systems Design, C# Programming, Java Programming, Python Programming, Web Application Development, Web Interface Design, Client-Side Development, Software Engineering Requirements.",
-  },
+﻿import ResourceManager from "../components/ResourceManager";
+import { useAuth } from "../context/AuthContext";
+
+const fields = [
+  { name: "title", label: "Qualification", required: true },
+  { name: "firstname", label: "First Name", required: true },
+  { name: "lastname", label: "Last Name", required: true },
+  { name: "email", label: "Email", type: "email", required: true },
+  { name: "completion", label: "Completion Date", type: "date", required: true },
+  { name: "description", label: "Description", type: "textarea", required: true },
 ];
 
 function Education() {
+  const { isAdmin } = useAuth();
   return (
     <section className="page education-page">
       <h1>Education</h1>
-      <ol className="timeline">
-        {educationHistory.map((entry) => (
-          <li key={entry.id} className="timeline-item">
-            <span className="timeline-years">{entry.years}</span>
-            <h2>{entry.credential}</h2>
-            <p className="timeline-school">{entry.school}</p>
-            <p>{entry.details}</p>
-          </li>
-        ))}
-      </ol>
+      <p className="page-intro">
+        {isAdmin ? "Admin: you can add, edit and delete qualifications." : "My education and qualifications."}
+      </p>
+      <ResourceManager endpoint="/api/qualifications" itemName="Qualification" fields={fields} />
     </section>
   );
 }

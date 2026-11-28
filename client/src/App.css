@@ -88,3 +88,21 @@
   color: #b00020;
   margin: 0.5rem 0;
 }
+
+/* ---------- Assignment 3: auth, roles and CRUD ---------- */
+.nav-user { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--color-text); }
+.admin-badge { background: var(--color-primary); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; }
+.btn-small { padding: 6px 14px; font-size: 14px; }
+.btn-danger { background: #dc2626; color: #fff; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.auth-page { display: flex; justify-content: center; }
+.auth-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; padding: 32px; border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-soft); }
+.auth-switch { text-align: center; margin: 0; color: var(--color-text-light); }
+.admin-form { background: var(--color-bg-soft); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; margin-bottom: 32px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 12px; }
+.resource-card { border: 1px solid var(--color-border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow-soft); }
+.resource-card h2 { margin-top: 0; }
+.resource-card p { margin: 6px 0; overflow-wrap: anywhere; }
+.card-actions { display: flex; gap: 10px; margin-top: 14px; }

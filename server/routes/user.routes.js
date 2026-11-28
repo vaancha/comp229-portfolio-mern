@@ -1,18 +1,20 @@
-// server/routes/user.routes.js
+﻿// server/routes/user.routes.js
 import express from "express";
 import ctrl from "../controllers/user.controller.js";
-import { requireSignin } from "../middleware/auth.js";
+import { requireSignin, requireAdmin } from "../middleware/auth.js";
 
 const router = express.Router();
 
+// Signup is public (role is forced to "user" in the controller);
+// managing users is admin only.
 router.route("/")
-  .get(requireSignin, ctrl.list) // GET    /api/users
-  .post(ctrl.create) // POST   /api/users (public: signup)
-  .delete(requireSignin, ctrl.removeAll); // DELETE /api/users
+  .get(requireSignin, requireAdmin, ctrl.list) // GET    /api/users
+  .post(ctrl.create) // POST   /api/users
+  .delete(requireSignin, requireAdmin, ctrl.removeAll); // DELETE /api/users
 
 router.route("/:id")
-  .get(requireSignin, ctrl.read) // GET    /api/users/:id
-  .put(requireSignin, ctrl.update) // PUT    /api/users/:id
-  .delete(requireSignin, ctrl.remove); // DELETE /api/users/:id
+  .get(requireSignin, requireAdmin, ctrl.read) // GET    /api/users/:id
+  .put(requireSignin, requireAdmin, ctrl.update) // PUT    /api/users/:id
+  .delete(requireSignin, requireAdmin, ctrl.remove); // DELETE /api/users/:id
 
 export default router;
