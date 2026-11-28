@@ -106,3 +106,14 @@
 .resource-card h2 { margin-top: 0; }
 .resource-card p { margin: 6px 0; overflow-wrap: anywhere; }
 .card-actions { display: flex; gap: 10px; margin-top: 14px; }
+
+/* ---------- Navbar fix: keep everything on one line ---------- */
+.navbar-inner { max-width: 1320px; gap: 16px; }
+.nav-links { align-items: center; gap: 18px; flex-wrap: nowrap; }
+.nav-links a, .nav-user, .nav-links .btn { white-space: nowrap; }
+.nav-links a { font-size: 15px; }
+@media (max-width: 1150px) {
+  .menu-toggle { display: flex; }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-border); flex-direction: column; align-items: flex-start; padding: 16px 24px; gap: 14px; display: none; }
+  .nav-links.open { display: flex; }
+}
